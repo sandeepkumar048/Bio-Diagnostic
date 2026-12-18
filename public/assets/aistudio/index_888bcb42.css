@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --primary: #0E1D5C;
+  --primary-mid: #1E3790;
+  --secondary: #E63920;
+  --secondary-text: #D63018;
+  --light-tint: #EEF2FB;
+  --crimson-tint: #FEF2F0;
+  --green: #2ECC71;
+  --white: #ffffff;
+  --dark: #111629;
+  --gray: #647087;
+  --canvas: #F7F9FD;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.btn-primary-gradient {
+  background: linear-gradient(135deg, #0E1D5C 0%, #1E3790 100%);
+}
+
+.btn-primary-gradient:hover {
+  background: linear-gradient(135deg, #091340 0%, #162B73 100%);
+}
+
+.accent-bar-gradient {
+  background: linear-gradient(90deg, #0E1D5C 0%, #0E1D5C 68%, #E63920 100%);
+}
+
+.icon-box-gradient {
+  background: linear-gradient(135deg, #0E1D5C 0%, #1F3996 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

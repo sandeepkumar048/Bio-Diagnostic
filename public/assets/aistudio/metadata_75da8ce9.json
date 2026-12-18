@@ -1,0 +1,6 @@
+{
+  "name": "E-Biodiagnostic Lab",
+  "description": "Trusted pathology and clinical diagnostic laboratory offering preventive health packages, online medical report access, and hygienic home sample collection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

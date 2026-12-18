@@ -1,0 +1,370 @@
+{
+  "entities": {
+    "PatientProfile": {
+      "title": "Patient Profile",
+      "description": "Private patient account profile isolated per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the patient."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Full name of the patient."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified email address of the patient."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Registered mobile or phone number."
+        },
+        "ageGender": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Patient age and gender label."
+        },
+        "preferredBranch": {
+          "type": "string",
+          "enum": [
+            "Sukedhara Branch (Kathmandu)",
+            "Gwarko Branch (Lalitpur)"
+          ],
+          "description": "Preferred Biodiagnostics laboratory center."
+        },
+        "patientCode": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^BDL-[0-9]{4}-[A-Z0-9]{4,8}$",
+          "description": "Unique Biodiagnostics patient identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "phone",
+        "ageGender",
+        "preferredBranch",
+        "patientCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PatientLabReport": {
+      "title": "Patient Lab Report",
+      "description": "Private clinical pathology report belonging to an authenticated patient.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the report owner."
+        },
+        "patientId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Laboratory specimen or patient report code."
+        },
+        "patientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Name of the patient on the report."
+        },
+        "ageGender": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Age and gender recorded at specimen intake."
+        },
+        "panelName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Name of the diagnostic panel or test."
+        },
+        "referredBy": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Referring clinician or self-screening note."
+        },
+        "collectedAt": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Sample collection timestamp and branch."
+        },
+        "reportedAt": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Report verification or estimated release time."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Report Ready",
+            "Sample Processing"
+          ],
+          "description": "Current verification state of the lab report."
+        },
+        "pathologist": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "MD Pathologist sign-off or QC review note."
+        },
+        "summaryNote": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000,
+          "description": "Clinical interpretation summary."
+        },
+        "biomarkers": {
+          "type": "array",
+          "description": "Bounded list (1 to 25) of clinical biomarker measurement objects."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the report record was stored."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "patientId",
+        "patientName",
+        "ageGender",
+        "panelName",
+        "referredBy",
+        "collectedAt",
+        "reportedAt",
+        "status",
+        "pathologist",
+        "summaryNote",
+        "biomarkers",
+        "createdAt"
+      ]
+    },
+    "PatientAppointment": {
+      "title": "Patient Appointment",
+      "description": "Private scheduled diagnostic appointment belonging to an authenticated patient.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the appointment owner."
+        },
+        "bookingRef": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 32,
+          "pattern": "^BDL-[0-9]{4}-[0-9]{4}$",
+          "description": "Unique appointment booking reference."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Patient full name."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "description": "Contact phone number."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional patient email address."
+        },
+        "preferredBranch": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Selected Biodiagnostics branch."
+        },
+        "preferredDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Preferred ISO appointment date (YYYY-MM-DD)."
+        },
+        "preferredTime": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Preferred time slot."
+        },
+        "selectedTest": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Selected test or preventive package."
+        },
+        "homeCollection": {
+          "type": "boolean",
+          "description": "Whether doorstep sample collection was requested."
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Doorstep collection address when requested."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional clinical or fasting notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Scheduled",
+            "Cancelled"
+          ],
+          "description": "Appointment lifecycle status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when appointment was booked."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when appointment was last updated."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "bookingRef",
+        "fullName",
+        "phone",
+        "email",
+        "preferredBranch",
+        "preferredDate",
+        "preferredTime",
+        "selectedTest",
+        "homeCollection",
+        "address",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PatientNotificationPreference": {
+      "title": "Patient Notification Preference",
+      "description": "Private lab report readiness alert subscription preferences (email and/or SMS) for an authenticated patient.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the patient."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether Get Notified alerts for ready lab reports are enabled."
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "email",
+            "sms",
+            "both"
+          ],
+          "description": "Selected alert delivery channel."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Destination email address for report-ready alerts."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s()]{7,24}$",
+          "description": "Destination mobile number for SMS report-ready alerts."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were last updated."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "enabled",
+        "channel",
+        "email",
+        "phone",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/patients/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PatientProfile"
+      },
+      "description": "Private patient profile document keyed by Firebase Auth UID."
+    },
+    "/patients/{userId}/reports/{reportId}": {
+      "schema": {
+        "$ref": "#/entities/PatientLabReport"
+      },
+      "description": "Private clinical laboratory reports owned by the patient."
+    },
+    "/patients/{userId}/appointments/{bookingRef}": {
+      "schema": {
+        "$ref": "#/entities/PatientAppointment"
+      },
+      "description": "Private diagnostic appointments booked by the patient."
+    },
+    "/patients/{userId}/preferences/{prefId}": {
+      "schema": {
+        "$ref": "#/entities/PatientNotificationPreference"
+      },
+      "description": "Private report-ready notification subscription preferences (fixed document ID: notifications)."
+    }
+  }
+}

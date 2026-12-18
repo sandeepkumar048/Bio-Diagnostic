@@ -1,0 +1,6 @@
+{
+  "name": "Biodiagnostics Path Labs — A Reference Laboratory",
+  "description": "Nepal Government Approved, ISO 15189:2022 certified center for advanced laboratory services in Sukedhara, Kathmandu and Gwarko, Lalitpur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
